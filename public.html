@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Asset Info · MaintainIQ</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">MQ</div>
+      <span>MaintainIQ</span>
+    </div>
+    <span class="badge-safe">Public View</span>
+  </div>
+
+  <div class="app-shell" style="max-width:640px;">
+
+    <div id="loading-state" class="empty-state" style="margin-top:40px;">Loading asset…</div>
+    <div id="not-found-state" class="empty-state" style="margin-top:40px;display:none;">
+      <h3>Asset not found</h3>
+      <p>This QR code or link doesn't match any registered asset. Please check with your facility administrator.</p>
+    </div>
+
+    <div id="asset-content" style="display:none;">
+      <div class="public-hero">
+        <div class="eyebrow" id="p-code"></div>
+        <h1 id="p-name" style="font-size:26px;margin:6px 0;"></h1>
+        <span class="chip" id="p-status"></span>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13.5px;">
+          <div><div class="muted" style="font-size:11.5px;">Category</div><div id="p-category" style="margin-top:3px;"></div></div>
+          <div><div class="muted" style="font-size:11.5px;">Location</div><div id="p-location" style="margin-top:3px;"></div></div>
+          <div><div class="muted" style="font-size:11.5px;">Condition</div><div id="p-condition" style="margin-top:3px;"></div></div>
+          <div><div class="muted" style="font-size:11.5px;">Last Serviced</div><div id="p-last-service" style="margin-top:3px;"></div></div>
+          <div><div class="muted" style="font-size:11.5px;">Next Service Due</div><div id="p-next-service" style="margin-top:3px;"></div></div>
+        </div>
+      </div>
+
+      <div id="retired-notice" class="form-error" style="display:none;margin-top:16px;">
+        This asset is retired and no longer accepting issue reports.
+      </div>
+
+      <div class="section-head">
+        <div><div class="eyebrow">Report a Problem</div><h2 style="margin:4px 0 0;font-size:15px;">Something wrong with this asset?</h2></div>
+      </div>
+
+      <div class="panel" id="report-panel">
+        <div id="report-success" class="form-success"></div>
+        <div id="report-error" class="form-error"></div>
+        <form id="report-form">
+          <div class="field">
+            <label>What's the problem?</label>
+            <textarea name="description" required placeholder="Describe what's wrong — e.g. 'The projector display is flickering and sometimes doesn't detect HDMI.'"></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Category</label>
+              <select name="category" id="report-category-select" required></select>
+            </div>
+            <div class="field">
+              <label>Priority</label>
+              <select name="priority" required>
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Your Name</label>
+              <input type="text" name="reporterName" required placeholder="e.g. Areeb Ahmed" />
+            </div>
+            <div class="field">
+              <label>Contact (optional)</label>
+              <input type="text" name="reporterContact" placeholder="Phone or email" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Photo Evidence (optional)</label>
+            <input type="file" name="evidence" accept="image/*" />
+            <div class="hint">A clear photo helps the technician diagnose faster.</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="report-submit-btn">Submit Report</button>
+        </form>
+      </div>
+
+      <div class="section-head">
+        <div><div class="eyebrow">Activity</div><h2 style="margin:4px 0 0;font-size:15px;">Recent Public Activity</h2></div>
+      </div>
+      <div class="panel">
+        <div class="timeline" id="p-history">
+          <div class="muted">No public activity yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/public.js"></script>
+</body>
+</html>

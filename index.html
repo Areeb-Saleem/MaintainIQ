@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard · MaintainIQ</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">MQ</div>
+        <span>MaintainIQ</span>
+        <span class="brand-sub">Console</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Fleet</a>
+        <a href="issues.html" class="nav-link">Complaints Register</a>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="role-pill" id="role-pill">—</span>
+      <span id="user-name" class="muted"></span>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">Sign out</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <div class="section-head" style="margin-top:28px;">
+      <div>
+        <div class="eyebrow">Overview</div>
+        <h1 style="margin:4px 0 0;font-size:24px;">Asset Fleet</h1>
+      </div>
+      <button class="btn btn-primary" id="new-asset-btn">+ Register Asset</button>
+    </div>
+
+    <div class="stat-row" id="stat-row">
+      <div class="stat-card"><div class="stat-num" id="stat-total">—</div><div class="stat-label">Total Assets</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-operational">—</div><div class="stat-label">Operational</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-open-issues">—</div><div class="stat-label">Open Issues</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-critical">—</div><div class="stat-label">Critical / OOS</div></div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="search-input" placeholder="Search by name, code, or location…" />
+      <select id="filter-status">
+        <option value="">All statuses</option>
+      </select>
+      <select id="filter-category">
+        <option value="">All categories</option>
+      </select>
+    </div>
+
+    <div id="asset-list" class="asset-grid">
+      <div class="empty-state"><span class="loading-dot">Loading assets…</span></div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Team</div>
+        <h2 style="margin:4px 0 0;font-size:15px;">Technicians &amp; Current Workload</h2>
+      </div>
+    </div>
+    <div id="team-workload-list" class="team-grid">
+      <div class="empty-state" style="grid-column:1/-1;"><span class="loading-dot">Loading team…</span></div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Attention</div>
+        <h2 style="margin:4px 0 0;font-size:15px;">Open Issues Across Fleet</h2>
+      </div>
+      <a href="issues.html" class="btn btn-ghost btn-sm">View full complaints register →</a>
+    </div>
+    <div id="global-issues-list"></div>
+  </div>
+
+  <!-- New Asset Modal -->
+  <div class="modal-backdrop" id="asset-modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Register New Asset</h3>
+        <button class="btn btn-ghost btn-sm" id="close-asset-modal">✕</button>
+      </div>
+      <div id="asset-form-error" class="form-error"></div>
+      <form id="asset-form">
+        <div class="field">
+          <label>Asset Name</label>
+          <input type="text" name="name" required placeholder="e.g. Classroom Projector 01" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Category</label>
+            <select name="category" id="asset-category-select" required></select>
+          </div>
+          <div class="field">
+            <label>Location</label>
+            <input type="text" name="location" required placeholder="e.g. Block A, Room 204" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Condition</label>
+            <select name="condition" required>
+              <option>New</option>
+              <option selected>Good</option>
+              <option>Fair</option>
+              <option>Poor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Assigned Technician (optional)</label>
+            <select name="assignedTechnician" id="technician-select">
+              <option value="">Unassigned</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Last Service Date</label>
+            <input type="date" name="lastServiceDate" />
+          </div>
+          <div class="field">
+            <label>Next Service Date</label>
+            <input type="date" name="nextServiceDate" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="asset-submit-btn">Register Asset &amp; Generate QR</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

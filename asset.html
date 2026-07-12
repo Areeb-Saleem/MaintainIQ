@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Asset · MaintainIQ</title>
+<link rel="stylesheet" href="css/style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">MQ</div>
+        <span>MaintainIQ</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Fleet</a>
+        <a href="issues.html" class="nav-link">Complaints Register</a>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="role-pill" id="role-pill">—</span>
+      <span id="user-name" class="muted"></span>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">Sign out</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <div style="margin-top:20px;">
+      <a href="index.html" class="btn btn-ghost btn-sm">← Back to fleet</a>
+    </div>
+
+    <div id="asset-loading" class="empty-state" style="margin-top:20px;">Loading asset…</div>
+
+    <div id="asset-content" style="display:none;">
+
+      <div class="section-head" style="align-items:flex-start;">
+        <div>
+          <div class="eyebrow" id="asset-code-display">—</div>
+          <h1 id="asset-name-display" style="margin:4px 0 8px;font-size:24px;"></h1>
+          <div class="asset-meta" id="asset-meta-display"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="chip" id="asset-status-chip"></span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:18px;" id="top-grid">
+        <div class="panel">
+          <div class="eyebrow">Asset Details</div>
+          <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13.5px;">
+            <div><div class="muted" style="font-size:11.5px;">Condition</div><div id="d-condition" style="margin-top:3px;"></div></div>
+            <div><div class="muted" style="font-size:11.5px;">Assigned Technician</div><div id="d-technician" style="margin-top:3px;"></div></div>
+            <div><div class="muted" style="font-size:11.5px;">Last Service</div><div id="d-last-service" style="margin-top:3px;"></div></div>
+            <div><div class="muted" style="font-size:11.5px;">Next Service</div><div id="d-next-service" style="margin-top:3px;"></div></div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;" id="admin-actions">
+            
+          </div>
+        </div>
+
+        <div class="panel center">
+          <div class="eyebrow">Public QR Access</div>
+          <div id="qr-holder" class="qr-frame" style="margin-top:12px;"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="copy-link-btn">Copy Link</button>
+            <button class="btn btn-sm" id="download-qr-btn">Download QR</button>
+            <a class="btn btn-sm" id="open-public-btn" target="_blank">Open Public Page</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div><div class="eyebrow">Issues</div><h2 style="margin:4px 0 0;font-size:15px;">Reported Issues for this Asset</h2></div>
+      </div>
+      <div id="issues-list"></div>
+
+      <div class="section-head">
+        <div><div class="eyebrow">Timeline</div><h2 style="margin:4px 0 0;font-size:15px;">Asset History</h2></div>
+      </div>
+      <div class="panel">
+        <div class="timeline" id="history-timeline">
+          <div class="muted">Loading history…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop" id="edit-asset-modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Edit Asset</h3>
+        <button class="btn btn-ghost btn-sm" id="close-edit-asset-modal">✕</button>
+      </div>
+      <div id="edit-asset-error" class="form-error"></div>
+      <form id="edit-asset-form">
+        <div class="field">
+          <label>Asset Name</label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Category</label>
+            <select name="category" id="edit-category-select" required></select>
+          </div>
+          <div class="field">
+            <label>Location</label>
+            <input type="text" name="location" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Condition</label>
+            <select name="condition" required>
+              <option>New</option><option>Good</option><option>Fair</option><option>Poor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Assigned Technician</label>
+            <select name="assignedTechnician" id="edit-technician-select">
+              <option value="">Unassigned</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Last Service Date</label><input type="date" name="lastServiceDate" /></div>
+          <div class="field"><label>Next Service Date</label><input type="date" name="nextServiceDate" /></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop" id="maint-modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="maint-modal-title">Update Issue</h3>
+        <button class="btn btn-ghost btn-sm" id="close-maint-modal">✕</button>
+      </div>
+      <div id="maint-form-error" class="form-error"></div>
+      <form id="maint-form">
+        <input type="hidden" name="issueId" />
+        <input type="hidden" name="action" />
+
+        <div class="field" id="assign-field" style="display:none;">
+          <label>Assign to Technician</label>
+          <select name="technicianId" id="maint-technician-select"></select>
+        </div>
+
+        <div class="field" id="notes-field" style="display:none;">
+          <label>Maintenance Notes</label>
+          <textarea name="notes" placeholder="What was inspected / repaired?"></textarea>
+        </div>
+
+        <div class="field-row" id="parts-cost-row" style="display:none;">
+          <div class="field">
+            <label>Parts Used (optional)</label>
+            <input type="text" name="parts" placeholder="e.g. HDMI cable" />
+          </div>
+          <div class="field">
+            <label>Cost (PKR)</label>
+            <input type="number" name="cost" min="0" step="1" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="field" id="condition-after-field" style="display:none;">
+          <label>Asset Condition After Work</label>
+          <select name="conditionAfter">
+            <option>New</option>
+            <option selected>Good</option>
+            <option>Fair</option>
+            <option>Poor</option>
+          </select>
+        </div>
+
+        <div class="field" id="next-service-field" style="display:none;">
+          <label>Next Service Date</label>
+          <input type="date" name="nextServiceDate" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="maint-submit-btn">Confirm</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/asset-detail.js"></script>
+</body>
+</html>
